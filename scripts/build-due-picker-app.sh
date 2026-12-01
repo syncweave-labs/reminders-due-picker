@@ -9,7 +9,8 @@ MIN_MACOS="14.0"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 SOURCE_DIR="$(cd "${SCRIPT_DIR}/.." && pwd -P)"
 PROJECT_DIR="$SOURCE_DIR"
-OUTPUT_DIR="${SOURCE_DIR}/build"
+# .noindex keeps Spotlight (and Alfred) from listing a second copy beside /Applications.
+OUTPUT_DIR="${SOURCE_DIR}/build.noindex"
 RELEASE_COMMIT=""
 SIGN_IDENTITY="${DUE_PICKER_SIGN_IDENTITY:-}"
 SNAPSHOT_DIR=""
@@ -21,7 +22,7 @@ Usage:
   bash scripts/build-due-picker-app.sh --snapshots DIR
 
 Options:
-  --output DIR           Directory that receives "Reminders Due Picker.app" (default: build/, ignored by Git).
+  --output DIR           Directory that receives "Reminders Due Picker.app" (default: build.noindex/, ignored by Git and Spotlight).
   --release-commit SHA   Record the reviewed commit in the bundle (the installer passes it).
   --sign IDENTITY        Code-signing identity. Defaults to DUE_PICKER_SIGN_IDENTITY, then the
                          first "Apple Development" or "Developer ID Application" identity, then

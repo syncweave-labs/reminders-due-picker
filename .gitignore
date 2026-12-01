@@ -1,5 +1,6 @@
 # Build output (scripts/build-due-picker-app.sh)
 build/
+build.noindex/
 
 # macOS
 .DS_Store
